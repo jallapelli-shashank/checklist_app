@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Client {
+  id                         String    @id @default(uuid())
+  name                       String
+  onboarding_message         Boolean?  @default(false)
+  intro_call_scheduled       Boolean?  @default(false)
+  intro_call_done            Boolean?  @default(false)
+  intro_summary_sent         Boolean?  @default(false)
+  plan_ready                 Boolean?  @default(false)
+  plan_sent                  Boolean?  @default(false)
+  food_clarification_call    Boolean?  @default(false)
+  food_clarification_summary Boolean?  @default(false)
+  medical_issue              Boolean?  @default(false)
+  first_appointment_date     DateTime? @db.Date
+  first_summary              Boolean?  @default(false)
+  first_follow_up_plan       Boolean?  @default(false)
+  second_appointment_date    DateTime? @db.Date
+  second_summary             Boolean?  @default(false)
+  second_follow_up_plan      Boolean?  @default(false)
+  third_appointment_date     DateTime? @db.Date
+  third_summary              Boolean?  @default(false)
+  third_follow_up_plan       Boolean?  @default(false)
+  fourth_appointment_date    DateTime? @db.Date
+  fourth_summary             Boolean?  @default(false)
+  fourth_follow_up_plan      Boolean?  @default(false)
+  fifth_appointment_date     DateTime? @db.Date
+  fifth_summary              Boolean?  @default(false)
+  fifth_follow_up_plan       Boolean?  @default(false)
+  sixth_appointment_date     DateTime? @db.Date
+  sixth_summary              Boolean?  @default(false)
+  sixth_follow_up_plan       Boolean?  @default(false)
+  createdAt                  DateTime? @default(now())
+  updatedAt                  DateTime? @updatedAt
+}
