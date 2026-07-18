@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import { devtools } from '@tanstack/devtools-vite'
+import { nitro } from 'nitro/vite';
 
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 
@@ -9,7 +10,7 @@ import neon from './neon-vite-plugin.ts'
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
-  plugins: [devtools(), neon, tailwindcss(), tanstackStart(), viteReact()],
+  plugins: [devtools(), neon, tailwindcss(), tanstackStart(), nitro(), viteReact()],
 })
 
 export default config
